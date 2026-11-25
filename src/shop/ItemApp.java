@@ -5,6 +5,7 @@ import java.util.ArrayList;
 /**
  * Test Item and Shop classes by creating items (Headphones, Skate board, Bow)
  * Displays shop inventory and testing purchases 
+ *  @author Jacqueline Padilla-Oliver 
  */
 public class ItemApp {
 

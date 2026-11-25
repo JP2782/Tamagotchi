@@ -2,6 +2,7 @@ package shop;
 /**
  * Represents an item available for purchase in the pet shop 
  * stores item has a name, price, and happiness score. 
+ *  @author Jacqueline Padilla-Oliver 
  * 
  * 
  */
