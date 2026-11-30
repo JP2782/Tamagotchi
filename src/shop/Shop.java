@@ -12,7 +12,7 @@ public class Shop {
 	/**
 	 * list of available purchases in shop
 	 */
-	private ArrayList<Item> inventory;
+	private ArrayList<Item> inventory;//shop stores item object in an array list
 	private int money;//money currently available 
 	
 	/**
@@ -24,6 +24,7 @@ public class Shop {
 		this.inventory = inventory;
 		this.money = money;
 	}
+	
 	
 	/**
 	 * return current money availability 
@@ -39,6 +40,16 @@ public class Shop {
 	public ArrayList<Item> getInventory(){
 		return inventory;
 	}
+	
+	/**
+	 * add school earnings to shop 
+	 * @param amount
+	 */
+	public void addMoney(int amount) {
+		money += amount;
+	}
+	
+	
 	/**
 	 * Purchases are successful if there is money availability in which its deducted from total.
 	 * 
@@ -46,16 +57,18 @@ public class Shop {
 	 * @param item the item being purchased 
 	 * @return true if successful and false if not enough money 
 	 */
-	public boolean buyItem(Item item) {
-		if (money >= item.getPrice()) {
-			money -= item.getPrice();
+	public boolean buyItem(Item item) {//,Pet pet(so that pet receives happiness)
+		if (inventory.contains(item) && money >= item.getPrice()) {//checks affordability & check if item belongs to shop inventory before purchase
+			money -= item.getPrice();//deducts price
+			inventory.remove(item);			
+			//pet.increaseHapiness(item.getHapiness()); ADDED ONCE PET CLASS IS CREATED!!!!!
 			return true;
 		}
 		return false;
 	}
 
 
-	
+
 	
 	
 	

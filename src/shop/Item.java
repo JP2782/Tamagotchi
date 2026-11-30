@@ -7,11 +7,11 @@ package shop;
  * 
  */
 public class Item {
-	private String name;	//name of Tomagotchi
+	private String name;	//name of item
 	
-	private int price;		//price of 
+	private int price;		//price of item
 	
-	private int happiness;	//happiness score
+	private int happiness;	//happiness score it adds
 	
 	
 	
@@ -64,7 +64,7 @@ public Item(String name, int price, int happiness) {
 public String toString() {
 	return "Item: " + name +
 			"\nPrice: " + price + 
-			"\nHappiness: " + happiness;
+			"\nHappiness: " + "+" + happiness;
 }
 	
 	
