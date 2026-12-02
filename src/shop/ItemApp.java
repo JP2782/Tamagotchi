@@ -1,7 +1,8 @@
 package shop;
+import shop.GameState;
 
 import java.util.ArrayList;
-
+import shop.TamagotchiFileIO;
 import tamagotchi.Pet;
 
 /**
@@ -33,6 +34,7 @@ public class ItemApp {
 			System.out.println(item);//printing inventory 
 			System.out.println();
 		}
+		
 		
 		/**
 		 * testing money availability
@@ -76,6 +78,14 @@ public class ItemApp {
 			System.out.println();
 		}
 		
+
+	
+
+		
+		
+		
+		
+		
 		//test skateboard purchase
 		System.out.println("**SKATEBOARD PURCHASE");
 		shop.addMoney(600);
@@ -85,6 +95,38 @@ public class ItemApp {
 		System.out.println("Remaining money: $" + shop.getMoney());
 		System.out.println("Pet hapiness: +" + pet.getHappiness());
 		System.out.println();
+		//TEST PURCHASE LOAD
+		
+		/**
+		 * test File IO 
+		 */
+		System.out.println("SAVE GAME");
+		//TamagotchiFileIO.saveGame(shop, pet);
+
+		System.out.println("LOAD GAME");
+		GameState loadedGame = TamagotchiFileIO.loadGame();
+		Pet loadedPet = loadedGame.getPet();
+		Shop loadedShop = loadedGame.getShop();
+		 System.out.println("Loaded pet: " + loadedPet.getName());
+		 System.out.println("Loaded age: " + loadedPet.getAge());
+		 System.out.println("Loaded hunger: " + loadedPet.getHunger());
+		 System.out.println("Loaded Happiness: " + loadedPet.getHappiness());
+		 System.out.println("Loaded attendance: " + loadedPet.getAttendance());
+
+		System.out.println("Loaded money: $" + loadedShop.getMoney());
+		System.out.println("Loaded inventory:");
+			
+		for (Item item : loadedShop.getInventory()) {
+			System.out.println(item);
+
+
+		}
+		 System.out.println();
+	
+		 System.out.println();
+		
+		
+		
 		
 		//test bow purchase 
 		shop.addMoney(400);
@@ -98,9 +140,10 @@ public class ItemApp {
 		
 		
 		
-		
+	
 		
 		
 	}
 
 }
+
