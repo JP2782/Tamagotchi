@@ -61,9 +61,8 @@ public class Shop {
 	public boolean buyItem(Item item, Pet pet) {//,Pet pet(so that pet receives happiness)
 		if (inventory.contains(item) && money >= item.getPrice()) {//checks affordability & check if item belongs to shop inventory before purchase
 			money -= item.getPrice();//deducts price
-			//increase happiness
 			pet.setHappiness(pet.getHappiness() + item.getHappiness());
-			inventory.remove(item);			
+			// inventory.remove(item); (Ayana), I commented this out because there should be infinite of every item so we don't need to remove it	
 			
 			return true;
 		}

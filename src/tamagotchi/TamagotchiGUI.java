@@ -1,5 +1,6 @@
 package tamagotchi;
 
+import shop.*;
 import java.awt.EventQueue;
 import javax.swing.*;
 
@@ -16,12 +17,15 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.border.LineBorder;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import javax.swing.SwingConstants;
 import javax.swing.ImageIcon;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+
 import javax.swing.Timer;
 import java.awt.event.ActionEvent;
 
@@ -66,22 +70,21 @@ public class TamagotchiGUI extends JFrame {
 	private JButton skateboardBuy;
 	private JLabel headphonesInfo;
 	private JLabel skateboardInfo;
-	private JButton shopBackButton;
 	private JPanel foodScreen;
 	private JButton shopReturnButton;
 	private JLabel foodLabel;
 	private JPanel foodsPanel;
 	private JPanel cake;
-	private JPanel bread;
+	private JPanel proteinBar;
 	private JPanel pizza;
 	private JLabel cakeLabel;
-	private JLabel breadLabel;
+	private JLabel proteinBarLabel;
 	private JLabel pizzaLabel;
 	private JLabel cakeImage;
-	private JLabel breadImage;
+	private JLabel proteinBarImage;
 	private JLabel pizzaImage;
 	private JButton buyCake;
-	private JButton buyBread;
+	private JButton buyProteinBar;
 	private JButton buyPizza;
 	private JButton button;
 	private JButton foodReturnButton;
@@ -90,9 +93,44 @@ public class TamagotchiGUI extends JFrame {
 	private Color darkPink = new Color(253, 185, 217);
 	private Color lightBlue = new Color(181, 227, 235);
 	private EmptyBorder padding = new EmptyBorder(5,5,5,5);
+	private EmptyBorder extraPadding = new EmptyBorder(10,10,10,10);
 	private ImageIcon catNeutral = new ImageIcon(TamagotchiGUI.class.getResource("/resources/cat1.png"));
 	private ImageIcon catHappy = new ImageIcon(TamagotchiGUI.class.getResource("/resources/cat2.png"));
 	private ImageIcon catSad = new ImageIcon(TamagotchiGUI.class.getResource("/resources/cat3.png"));
+	private ImageIcon catSick = new ImageIcon(TamagotchiGUI.class.getResource("/resources/cat4.png"));
+	Item hp = new Item("Heaphones", 500, 5);
+	Item sb = new Item("Skateboard", 600, 6);
+	Item bow = new Item("Bow", 400, 4);
+	ArrayList<Item> items = new ArrayList<>();//making the items 
+	private Shop shop = new Shop(items, 0);
+	private JPanel firstScreen;
+	private JTextField nameTextField;
+	private JLabel nameInputLabel;
+	private JButton submitButton;
+	private JPanel loadPanel;
+	private JLabel orLabel;
+	private JButton btnLoadSave;
+	private JLabel catPicture;
+	private Pet pet = new Pet("NAME");
+	private JPanel statsScreen;
+	private JPanel statImagePanel;
+	private JLabel lblNewLabel;
+	private JLabel lblNewLabel_1;
+	private JLabel statsLabel;
+	private JPanel statsPanel;
+	private JPanel namePanel;
+	private JPanel agePanel;
+	private JPanel happinessPanel;
+	private JPanel hungerPanel;
+	private JLabel statNameLabel;
+	private JLabel statNameValue;
+	private JLabel statAgeLabel;
+	private JLabel statAgeValue;
+	private JLabel statHappinessLabel;
+	private JLabel statHungerLabel;
+	private JLabel statHappinessValue;
+	private JLabel statHungerValue;
+	private JButton statsReturnButton;
 	
 
 	/**
@@ -144,102 +182,301 @@ public class TamagotchiGUI extends JFrame {
 		
 		createFoodScreen();
 		
+		firstScreen = new JPanel();
+		contentPane.add(firstScreen, "name_3024735060514200");
+		firstScreen.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		createFirstScreen();
+		
+		statsScreen = new JPanel();
+		statsScreen.setBackground(lightPink);
+		contentPane.add(statsScreen, "name_3027570864287800");
+		statsScreen.setLayout(new BorderLayout(0, 0));
+		
+		createStatsScreen();
+		
+		catPicture = new JLabel("");
+		catPicture.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/cat1.png")));
+		firstScreen.add(catPicture);
+		contentPane.add(firstScreen, "FIRST");
 		contentPane.add(homeScreen, "HOME");
 		contentPane.add(shopScreen, "SHOP");
 		contentPane.add(foodScreen, "FOOD");
+		contentPane.add(statsScreen, "STATS");
 		
-		foodReturnButton = new JButton("Return Home");
-		foodReturnButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				cardLayout.show(contentPane, "HOME");
-			}
+		Timer sickTimer = new Timer(90000, new ActionListener() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        pet.setSick(true);
+		        setMood();
+		    }
 		});
-		foodScreen.add(foodReturnButton, BorderLayout.SOUTH);
 		
-		shopReturnButton = new JButton("Return Home");
-		shopReturnButton.setBackground(darkPink);
-		shopReturnButton.addActionListener(new ActionListener() {
+		sickTimer.start();
+		
+				
+	}
+
+	private void createStatsScreen() {
+		statImagePanel = new JPanel();
+		statsScreen.add(statImagePanel, BorderLayout.EAST);
+		
+		lblNewLabel = new JLabel("New label");
+		statImagePanel.add(lblNewLabel);
+		
+		lblNewLabel_1 = new JLabel("New label");
+		statImagePanel.add(lblNewLabel_1);
+		
+		statsLabel = new JLabel("Pet Info!");
+		statsLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		statsLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 30));
+		statsLabel.setBackground(darkPink);
+		statsScreen.add(statsLabel, BorderLayout.NORTH);
+		
+		statsPanel = new JPanel();
+		statsPanel.setBorder(new EmptyBorder(50, 30, 0, 0));
+		statsPanel.setBackground(lightPink);
+		statsScreen.add(statsPanel, BorderLayout.WEST);
+		statsPanel.setLayout(new GridLayout(4, 1, 0, 0));
+		
+		statsReturnButton = new JButton("Return Home");
+		statsScreen.add(statsReturnButton, BorderLayout.SOUTH);
+		statsReturnButton.setBackground(darkPink);
+		statsReturnButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				cardLayout.show(contentPane, "HOME");
+				setMood();
 			}
 			
 		});
-		shopScreen.add(shopReturnButton, BorderLayout.SOUTH);
 		
+		namePanel();
 		
+		agePanel();
 		
+		happinessPanel();
 		
+		hungerPanel();
 		
+		updateStats();
+	}
+
+	private void hungerPanel() {
+		hungerPanel = new JPanel();
+		hungerPanel.setOpaque(false);
+		statsPanel.add(hungerPanel);
+		
+		statHungerLabel = new JLabel("HUNGER:");
+		statHungerLabel.setOpaque(true);
+		statHungerLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 20));
+		statHungerLabel.setBorder(extraPadding);
+		statHungerLabel.setBackground(new Color(181, 227, 235));
+		hungerPanel.add(statHungerLabel);
+		
+		statHungerValue = new JLabel();
+		statHungerValue.setOpaque(true);
+		statHungerValue.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		statHungerValue.setBorder(extraPadding);
+		statHungerValue.setBackground(new Color(255, 248, 199));
+		hungerPanel.add(statHungerValue);
+	}
+
+	private void happinessPanel() {
+		happinessPanel = new JPanel();
+		happinessPanel.setOpaque(false);
+		statsPanel.add(happinessPanel);
+		
+		statHappinessLabel = new JLabel("HAPPINESS:");
+		statHappinessLabel.setOpaque(true);
+		statHappinessLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 20));
+		statHappinessLabel.setBorder(extraPadding);
+		statHappinessLabel.setBackground(new Color(181, 227, 235));
+		happinessPanel.add(statHappinessLabel);
+		
+		statHappinessValue = new JLabel();
+		statHappinessValue.setOpaque(true);
+		statHappinessValue.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		statHappinessValue.setBorder(extraPadding);
+		statHappinessValue.setBackground(new Color(255, 248, 199));
+		happinessPanel.add(statHappinessValue);
+	}
+
+	private void agePanel() {
+		agePanel = new JPanel();
+		agePanel.setName("");
+		agePanel.setOpaque(false);
+		statsPanel.add(agePanel);
+		
+		statAgeLabel = new JLabel("AGE:");
+		statAgeLabel.setOpaque(true);
+		statAgeLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 20));
+		statAgeLabel.setBorder(extraPadding);
+		statAgeLabel.setBackground(new Color(181, 227, 235));
+		agePanel.add(statAgeLabel);
+		
+		statAgeValue = new JLabel();
+		statAgeValue.setOpaque(true);
+		statAgeValue.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		statAgeValue.setBorder(extraPadding);
+		statAgeValue.setBackground(new Color(255, 248, 199));
+		agePanel.add(statAgeValue);
+	}
+
+	private void namePanel() {
+		namePanel = new JPanel();
+		namePanel.setOpaque(false);
+		statsPanel.add(namePanel);
+		
+		statNameLabel = new JLabel("NAME: ");
+		statNameLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 20));
+		statNameLabel.setBorder(extraPadding);
+		statNameLabel.setBackground(lightBlue);
+		statNameLabel.setOpaque(true);
+		
+		namePanel.add(statNameLabel);
+		
+		statNameValue = new JLabel(pet.getName());
+		statNameValue.setFont(new Font("Tahoma", Font.PLAIN, 20));
+		statNameValue.setBorder(extraPadding);
+		statNameValue.setBackground(lightYellow);
+		statNameValue.setOpaque(true);
+		namePanel.add(statNameValue);
+	}
+
+	private void createFirstScreen() {
+		firstScreen.setBackground(lightPink);
+				
+		nameInputLabel = new JLabel("Enter a name for new your pet cat here:");
+		nameInputLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 14));
+		firstScreen.add(nameInputLabel);
+		
+		nameTextField = new JTextField();
+		firstScreen.add(nameTextField);
+		nameTextField.setColumns(10);
+		
+		submitButton = new JButton("Submit");
+		submitButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				pet = new Pet(nameTextField.getText());
+				nameLabel.setText(nameTextField.getText());
+				setMood();
+				
+			}
+		});
+		submitButton.setBackground(darkPink);
+		firstScreen.add(submitButton);
+		
+		loadPanel = new JPanel();
+		loadPanel.setBackground(lightYellow);
+		loadPanel.setBorder(padding);
+		firstScreen.add(loadPanel);
+		
+		orLabel = new JLabel("OR, load a previous save here.");
+		loadPanel.add(orLabel);
+		
+		btnLoadSave = new JButton("Load Save");
+		btnLoadSave.setBackground(lightBlue);
+		loadPanel.add(btnLoadSave);
 	}
 
 	private void createFoodScreen() {
 		foodLabel = new JLabel("Feed Me!");
+		foodLabel.setOpaque(true);
+		foodLabel.setBorder(new EmptyBorder(10, 30, 10, 30));
+		foodLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 30));
+		foodLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		foodLabel.setBackground(lightYellow);
 		foodScreen.add(foodLabel, BorderLayout.NORTH);
 		
 		foodsPanel = new JPanel();
 		foodsPanel.setPreferredSize(new Dimension(500, 500));
 		foodScreen.add(foodsPanel, BorderLayout.CENTER);
 		foodsPanel.setLayout(new GridLayout(1, 0, 0, 0));
+		foodsPanel.setBackground(lightPink);
 		
 		cake = new JPanel();
 		foodsPanel.add(cake);
 		cake.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		cake.setBackground(lightPink);
 		
 		cakeLabel = new JLabel("Cake");
+		cakeLabel.setBorder(padding);
+		cakeLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
 		cake.add(cakeLabel);
 		
-		cakeImage = new JLabel("image");
+		cakeImage = new JLabel();
 		cake.add(cakeImage);
+		cakeImage.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/cakeicon.png")));
 		
-		buyCake = new JButton("BUY");
+		buyCake = new JButton("FEED");
+		buyCake.setBackground(lightBlue);
 		buyCake.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				cardLayout.show(contentPane, "HOME");
+				feedPet(Foods.CAKE);
 			}
 		});
 		cake.add(buyCake);
 		
-		bread = new JPanel();
-		foodsPanel.add(bread);
+		proteinBar = new JPanel();
+		foodsPanel.add(proteinBar);
+		proteinBar.setBackground(lightPink);
 		
-		breadLabel = new JLabel("Bread");
-		bread.add(breadLabel);
+		proteinBarLabel = new JLabel("Protein Bar");
+		proteinBarLabel.setBorder(padding);
+		proteinBarLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
+		proteinBar.add(proteinBarLabel);
 		
-		breadImage = new JLabel("image");
-		bread.add(breadImage);
+		proteinBarImage = new JLabel();
+		proteinBar.add(proteinBarImage);
+		proteinBarImage.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/breadicon.png")));
 		
-		buyBread = new JButton("BUY");
-		bread.add(buyBread);
-		buyBread.addActionListener(new ActionListener() {
+		buyProteinBar = new JButton("FEED");
+		proteinBar.add(buyProteinBar);
+		buyProteinBar.setBackground(lightBlue);
+		buyProteinBar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				cardLayout.show(contentPane, "HOME");
+				feedPet(Foods.PROTEINBAR);
 			}
 		});
 
 		
 		pizza = new JPanel();
+		pizza.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
 		foodsPanel.add(pizza);
+		pizza.setBackground(lightPink);
 		
 		pizzaLabel = new JLabel("Pizza");
+		pizzaLabel.setBorder(padding);
+		pizzaLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
 		pizza.add(pizzaLabel);
 		
-		pizzaImage = new JLabel("image");
+		pizzaImage = new JLabel();
 		pizza.add(pizzaImage);
+		pizzaImage.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/pizzaicon.png")));
 		
-		buyPizza = new JButton("BUY");
+		buyPizza = new JButton("FEED");
+		buyPizza.setBackground(lightBlue);
 		pizza.add(buyPizza);
 		buyPizza.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				cardLayout.show(contentPane, "HOME");
+				feedPet(Foods.PIZZA);
 			}
 		});
-
+		
+		foodReturnButton = new JButton("Return Home");
+		foodReturnButton.setBackground(darkPink);
+		foodReturnButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setMood();
+			}
+		});
+		foodScreen.add(foodReturnButton, BorderLayout.SOUTH);
 	}
 
 	private void createShopScreen() {
+		items.add(hp);
+		items.add(sb);
+		items.add(bow);
 		shopScreen.setBackground(lightPink);
-		
-				
 		
 		shopLabel = new JLabel("Shop!");
 		shopLabel.setBorder(new EmptyBorder(0, 0, 0, 20));
@@ -256,7 +493,7 @@ public class TamagotchiGUI extends JFrame {
 		
 		headphones();
 		
-		skatebeoard();
+		skateboard();
 		
 		moneyPanel = new JPanel();
 		moneyPanel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 30));
@@ -269,8 +506,7 @@ public class TamagotchiGUI extends JFrame {
 		gbl_moneyPanel.rowWeights = new double[]{0.0, Double.MIN_VALUE};
 		moneyPanel.setLayout(gbl_moneyPanel);
 		moneyPanel.setBackground(lightPink);
-		
-		moneyLabel = new JLabel("MONEY: 400\r\n");
+		moneyLabel = new JLabel("MONEY: " + shop.getMoney());
 		moneyLabel.setBorder(new EmptyBorder(5, 5, 5, 5));
 		moneyLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
 		moneyLabel.setPreferredSize(new Dimension(140, 70));
@@ -281,10 +517,20 @@ public class TamagotchiGUI extends JFrame {
 		gbc_moneyLabel.gridy = 0;
 		moneyPanel.add(moneyLabel, gbc_moneyLabel);
 		
+		shopReturnButton = new JButton("Return Home");
+		shopReturnButton.setBackground(darkPink);
+		shopReturnButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				setMood();
+			}
+			
+		});
+		shopScreen.add(shopReturnButton, BorderLayout.SOUTH);
+		
 		
 	}
 
-	private void skatebeoard() {
+	private void skateboard() {
 		skateboardPanel = new JPanel();
 		productPanel.add(skateboardPanel);
 		skateboardPanel.setLayout(new BorderLayout(0, 0));
@@ -307,11 +553,11 @@ public class TamagotchiGUI extends JFrame {
 		
 		skateboardBuy.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				buyItem(6);
+				buyItem(shop.getInventory().get(1), 6);
 			}
 		});
 
-		skateboardInfo = new JLabel("600 gold");
+		skateboardInfo = new JLabel("600 money");
 		skateboardInfo.setBorder(new EmptyBorder(5, 5, 5, 30));
 		skateboardPanel.add(skateboardInfo, BorderLayout.EAST);
 	}
@@ -339,11 +585,11 @@ public class TamagotchiGUI extends JFrame {
 		
 		headphonesBuy.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				buyItem(5);
+				buyItem(shop.getInventory().get(0), 5);
 			}
 		});
 		
-		headphonesInfo = new JLabel("500 gold");
+		headphonesInfo = new JLabel("500 money");
 		headphonesInfo.setBorder(new EmptyBorder(5, 5, 5, 30));
 		headphonesPanel.add(headphonesInfo, BorderLayout.EAST);
 	}
@@ -364,14 +610,14 @@ public class TamagotchiGUI extends JFrame {
 		bowIcon.setPreferredSize(new Dimension(110, 14));
 		bowPanel.add(bowIcon, BorderLayout.WEST);
 		
-		bowInfo = new JLabel("400 gold\r\n");
+		bowInfo = new JLabel("400 money\r\n");
 		bowInfo.setBorder(new EmptyBorder(5, 5, 5, 30));
 		bowPanel.add(bowInfo, BorderLayout.EAST);
 		
 		bowBuy = new JButton("Buy (+ 4 happiness)");
 		bowBuy.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				buyItem(4);
+				buyItem(shop.getInventory().get(2), 4);
 			}
 		});
 		bowBuy.setBackground(lightBlue);
@@ -440,7 +686,7 @@ public class TamagotchiGUI extends JFrame {
 	}
 
 	private void nameLabel() {
-		nameLabel = new JLabel("Name of Pet");
+		nameLabel = new JLabel(pet .getName());
 		nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		nameLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 22));
 	}
@@ -452,17 +698,42 @@ public class TamagotchiGUI extends JFrame {
 
 	private void playButton() {
 		playButton = new JButton("Play");
+		playButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(contentPane, "Played with " + pet.getName() + "! (Happiness Increased)", "Play", JOptionPane.INFORMATION_MESSAGE);
+				pet.play();
+				setMood();
+				showHappy();
+			}
+		});
 		playButton.setBorder(new LineBorder(darkPink, 8, true));
 		playButton.setBackground(lightYellow);
 		playButton.setPreferredSize(new Dimension(50, 40));
 		playButton.setBounds(0, 0, 100, 100);
+		playButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/playIcon.png")));
 	}
 
 	private void schoolButton() {
 		schoolButton = new JButton("School");
+		schoolButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				int oldAge = pet.getAge();
+				int schoolMoney = pet.goToSchool() + 1;
+				shop.addMoney(schoolMoney);
+				if (oldAge < pet.getAge()) {
+					JOptionPane.showMessageDialog(contentPane, "Sent your pet to school! It got older!"
+							+ " (+" + Integer.toString(schoolMoney) + " Money)", "School", JOptionPane.INFORMATION_MESSAGE);
+				}
+				else JOptionPane.showMessageDialog(contentPane, "Sent your pet to school! (+" + Integer.toString(schoolMoney)
+					+ " Money)", "School", JOptionPane.INFORMATION_MESSAGE);
+				setMood();
+				moneyLabel.setText("MONEY: " + shop.getMoney());
+			}
+		});
 		schoolButton.setBorder(new LineBorder(darkPink, 8, true));
 		schoolButton.setBackground(lightYellow);
 		schoolButton.setBounds(139, 0, 100, 100);
+		schoolButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/schoolicon.png")));
 	}
 
 	private void feedButton() {
@@ -475,6 +746,7 @@ public class TamagotchiGUI extends JFrame {
 		feedButton.setBorder(new LineBorder(darkPink, 8, true));
 		feedButton.setBackground(lightYellow);
 		feedButton.setBounds(278, 0, 100, 100);
+		feedButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/feedicon.png")));
 
 	}
 
@@ -490,11 +762,24 @@ public class TamagotchiGUI extends JFrame {
 
 	private void statsButton() {
 		statsButton = new JButton("Stats");
+		statsButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				updateStats();
+				cardLayout.show(contentPane, "STATS");
+			}
+		});
 		statsButton.setBackground(lightBlue);
 	}
 
 	private void medicineButton() {
 		medicineButton = new JButton("Medicine");
+		medicineButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(contentPane, "Gave " + pet.getName() + " medicine!", "Medicine", JOptionPane.INFORMATION_MESSAGE);
+				pet.giveMedicine();
+				setMood();
+			}
+		});
 		medicineButton.setBorder(new LineBorder(darkPink, 8, true));
 		medicineButton.setBackground(lightYellow);
 		medicineButton.setBounds(278, 0, 100, 100);
@@ -506,6 +791,7 @@ public class TamagotchiGUI extends JFrame {
 		mailButton.setBorder(new LineBorder(darkPink, 8, true));
 		mailButton.setBackground(lightYellow);
 		mailButton.setBounds(139, 0, 100, 100);
+		mailButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/mailicon.png")));
 	}
 
 	private void shopButton() {
@@ -519,6 +805,7 @@ public class TamagotchiGUI extends JFrame {
 		shopButton.setBackground(lightYellow);
 		shopButton.setPreferredSize(new Dimension(50, 40));
 		shopButton.setBounds(0, 0, 100, 100);
+		shopButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/shopicon.png")));
 	}
 
 	private void createBottomRow() {
@@ -541,15 +828,52 @@ public class TamagotchiGUI extends JFrame {
 	}
 	
 	private void showHappy() {
+		ImageIcon oldIcon = (ImageIcon) picture.getIcon();
 		picture.setIcon(catHappy);
-		 Timer imageTimer = new Timer(1500, e -> picture.setIcon(catNeutral));
+		 Timer imageTimer = new Timer(1500, e -> picture.setIcon(oldIcon));
 	        imageTimer.setRepeats(false);
 	        imageTimer.start();
 	}
 	
-	private void buyItem(int happiness) {
+	private void buyItem(Item item, int happiness) {
 		JOptionPane.showMessageDialog(contentPane, "Item Bought! + " + happiness + " Happiness", "Shop", JOptionPane.INFORMATION_MESSAGE);
-		cardLayout.show(contentPane, "HOME");
+		shop.buyItem(item, pet);
+		moneyLabel.setText("MONEY: " + shop.getMoney());
+		setMood();
 		showHappy();
 	}
+	
+	private void feedPet(Foods food) {
+		JOptionPane.showMessageDialog(contentPane, "Fed your pet " + food + "! Hunger decreased.", "Food", JOptionPane.INFORMATION_MESSAGE);
+		pet.feed(food);
+		setMood();
+		showHappy();
+	}
+	
+	private void updateStats() {
+		statNameValue.setText(pet.getName());
+		statAgeValue.setText(Integer.toString(pet.getAge()));
+		statHappinessValue.setText(Integer.toString(pet.getHappiness()));
+		statHungerValue.setText(Integer.toString(pet.getHunger()));
+		
+	}
+	
+	private void setMood() {
+		
+		if (pet.isSick()) {
+			picture.setIcon(catSick);
+		}
+		else if (pet.getHunger() > 50 || pet.getHappiness() <= 5) {
+			picture.setIcon(catSad);
+		}
+		else if (pet.getHappiness() > 15 && pet.getHunger() < 50) {
+			picture.setIcon(catHappy);
+		}
+		else {
+			picture.setIcon(catNeutral);
+		}
+		cardLayout.show(contentPane, "HOME");
+		
+	}
+	
 }

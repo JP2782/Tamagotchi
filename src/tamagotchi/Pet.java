@@ -1,5 +1,7 @@
 package tamagotchi;
 
+import java.util.Random;
+
 public class Pet {
 
 	
@@ -9,14 +11,18 @@ public class Pet {
 	    private int hunger;
 	    private int happiness;
 	    private int attendance;
+	    // (Ayana) I added this to keep track of when the pet will get sick in my GUI
+	    private boolean sick;
 
 	    // Constructor
 	    public Pet(String name) {
 	        this.name = name;
 	        this.age = 0;
 	        this.hunger = 50;
-	        this.happiness = 50;
+	    // (Ayana) I lowered the happiness amount to make the gifts more effective
+	        this.happiness = 10;
 	        this.attendance = 0;
+	        this.sick = false;
 	    }
 
 	    // Getters and Setters
@@ -80,13 +86,22 @@ public class Pet {
 	    }
 
 	    // Go to school
-	    public void goToSchool() {
+	    public int goToSchool() {
 	        attendance++;
+	        if (attendance >= 3) {
+	        	age += 1;
+	        	attendance = 0;
+	        }
+	        // (Ayana) made it so that the hunger increases and happiness decreases when the pet goes to school
+	        hunger += 10;
+	        happiness -= 1;
+	        Random schoolMoney = new Random();
+	        return schoolMoney.nextInt(100);
 	    }
 
 	    // Play
 	    public void play() {
-	        happiness += 10;
+	        happiness += 2;
 	    }
 
 	    // Get mail
@@ -96,8 +111,16 @@ public class Pet {
 
 	    // Give medicine
 	    public void giveMedicine() {
-	        System.out.println(name + " received medicine.");
+	        sick = false;
 	    }
+
+		public boolean isSick() {
+			return sick;
+		}
+
+		public void setSick(boolean sick) {
+			this.sick = sick;
+		}
 	}
 	
 
