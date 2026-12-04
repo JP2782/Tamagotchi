@@ -1,6 +1,7 @@
 package shop;
 
 import java.util.ArrayList;
+import tamagotchi.Pet;//needed for happiness 
 
 /**
  * Represents the shop where the tamogotchi can purchase items 
@@ -57,11 +58,13 @@ public class Shop {
 	 * @param item the item being purchased 
 	 * @return true if successful and false if not enough money 
 	 */
-	public boolean buyItem(Item item) {//,Pet pet(so that pet receives happiness)
+	public boolean buyItem(Item item, Pet pet) {//,Pet pet(so that pet receives happiness)
 		if (inventory.contains(item) && money >= item.getPrice()) {//checks affordability & check if item belongs to shop inventory before purchase
 			money -= item.getPrice();//deducts price
+			//increase happiness
+			pet.setHappiness(pet.getHappiness() + item.getHappiness());
 			inventory.remove(item);			
-			//pet.increaseHapiness(item.getHapiness()); ADDED ONCE PET CLASS IS CREATED!!!!!
+			
 			return true;
 		}
 		return false;
