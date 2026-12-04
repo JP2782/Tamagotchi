@@ -13,6 +13,7 @@ public class Pet {
 	    private int attendance;
 	    // (Ayana) I added this to keep track of when the pet will get sick in my GUI
 	    private boolean sick;
+	    private boolean mail;
 
 	    // Constructor
 	    public Pet(String name) {
@@ -23,9 +24,12 @@ public class Pet {
 	        this.happiness = 10;
 	        this.attendance = 0;
 	        this.sick = false;
+	        this.mail = false;
 	    }
 
-	    // Getters and Setters
+	    
+
+		// Getters and Setters
 	    public int getAge() {
 	        return age;
 	    }
@@ -105,11 +109,17 @@ public class Pet {
 	    }
 
 	    // Get mail
-	    public void getMail() {
-	        System.out.println("You received mail!");
-	    }
+	    
+	    
+	    public void setMail(boolean mail) {
+			this.mail = mail;
+		}
 
-	    // Give medicine
+	    public boolean isMail() {
+			return mail;
+		}
+
+		// Give medicine
 	    public void giveMedicine() {
 	        sick = false;
 	    }
