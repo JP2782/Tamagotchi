@@ -65,7 +65,6 @@ public class TamagotchiFileIO {
 						item.getHappiness());
 				writer.newLine();
 			}
-			System.out.println("GAME SAVED SUCCESSFULLY");
 			
 		}catch(IOException e ) {
 			System.out.println("Error saving game: " + e.getMessage());
@@ -78,7 +77,6 @@ public class TamagotchiFileIO {
 	 */
 		public static GameState loadGame() {
 			String filePath = "SaveGame.txt";
-			ArrayList<Item> items = new ArrayList<>();
 			int money = 0;
 			   String name = "";
 			   int age = 0;
@@ -118,8 +116,6 @@ public class TamagotchiFileIO {
 				int price = Integer.parseInt(data[1]);
 				int itemHappiness = Integer.parseInt(data[2]);
 				
-				Item item = new Item(itemName, price, itemHappiness);
-				items.add(item);
 			}
 			
 			
@@ -136,9 +132,7 @@ public class TamagotchiFileIO {
 		pet.setHappiness(happiness);
 		pet.setAttendance(attendance);
 		
-		
-		Shop shop = new Shop(items, money);
-		return new GameState(pet, shop);
+		return new GameState(pet, money);
 		
 		
 		

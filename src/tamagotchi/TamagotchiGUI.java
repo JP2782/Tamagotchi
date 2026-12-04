@@ -374,6 +374,11 @@ public class TamagotchiGUI extends JFrame {
 		loadPanel.add(orLabel);
 		
 		btnLoadSave = new JButton("Load Save");
+		btnLoadSave.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				loadGame();
+			}
+		});
 		btnLoadSave.setBackground(lightBlue);
 		loadPanel.add(btnLoadSave);
 	}
@@ -753,10 +758,21 @@ public class TamagotchiGUI extends JFrame {
 	private void loadButton() {
 		loadButton = new JButton("Load");
 		loadButton.setBackground(lightBlue);
+		loadButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				loadGame();
+			}
+		});
 	}
 
 	private void saveButton() {
 		saveButton = new JButton("Save");
+		saveButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				TamagotchiFileIO.saveGame(shop, pet);
+				JOptionPane.showMessageDialog(contentPane, "Game Saved!", "Info", JOptionPane.INFORMATION_MESSAGE);
+			}
+		});
 		saveButton.setBackground(lightBlue);
 	}
 
@@ -874,6 +890,17 @@ public class TamagotchiGUI extends JFrame {
 		}
 		cardLayout.show(contentPane, "HOME");
 		
+	}
+	
+	private void loadGame() {
+		GameState save = TamagotchiFileIO.loadGame();
+		pet = save.getPet();
+		shop.addMoney(save.getMoney());
+		JOptionPane.showMessageDialog(contentPane, "Game Loaded!", "Info", JOptionPane.INFORMATION_MESSAGE);
+		setMood();
+		nameLabel.setText(pet.getName());
+		statNameValue.setText(pet.getName());
+		moneyLabel.setText("MONEY: " + Integer.toString(shop.getMoney()));
 	}
 	
 }

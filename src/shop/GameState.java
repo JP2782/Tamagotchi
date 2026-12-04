@@ -7,12 +7,12 @@ import tamagotchi.Pet;
 
 public class GameState {
 	private Pet pet;
-	private Shop shop ;
+	private int money ;
 	
 	
-	public GameState(Pet pet, Shop shop) {
+	public GameState(Pet pet, int money) {
 		this.pet = pet;
-		this.shop = shop;
+		this.money = money;
 	}
 
 
@@ -21,8 +21,8 @@ public class GameState {
 	}
 
 
-	public Shop getShop() {
-		return shop;
+	public int getMoney() {
+		return money;
 	} 
 	
 	
