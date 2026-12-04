@@ -1,0 +1,14 @@
+TAMAGOTCHI SAVE GAME
+
+PET INFORMATION
+Name: Max
+Age: 0
+Hunger: 50
+Hapiness: 61
+School Attendance: 0
+
+SHOP INFORMATION
+Money: 0
+
+REMAINING SHOP INVENTORY
+Bow,400,4
