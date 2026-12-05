@@ -6,8 +6,9 @@ import shop.TamagotchiFileIO;
 import tamagotchi.Pet;
 
 /**
- * Test Item and Shop classes by creating items (Headphones, Skate board, Bow)
+ * TEST Item and Shop classes by creating items (Headphones, Skate board, Bow)
  * Displays shop inventory and testing purchases 
+ * NO LONGER NEEDED SINCE GUI IS COMPLETE
  *  @author Jacqueline Padilla-Oliver 
  */
 public class ItemApp {
@@ -101,49 +102,51 @@ public class ItemApp {
 		 * test File IO 
 		 */
 		System.out.println("SAVE GAME");
-		//TamagotchiFileIO.saveGame(shop, pet);
+		//TamagotchiFileIO.saveGame(shop, pet);         								 uncomment to work 
 
 		System.out.println("LOAD GAME");
 		GameState loadedGame = TamagotchiFileIO.loadGame();
 		Pet loadedPet = loadedGame.getPet();
-		Shop loadedShop = loadedGame.getShop();
+		loadedPet = loadedGame.getPet();
+		
 		 System.out.println("Loaded pet: " + loadedPet.getName());
 		 System.out.println("Loaded age: " + loadedPet.getAge());
 		 System.out.println("Loaded hunger: " + loadedPet.getHunger());
 		 System.out.println("Loaded Happiness: " + loadedPet.getHappiness());
 		 System.out.println("Loaded attendance: " + loadedPet.getAttendance());
-
-		System.out.println("Loaded money: $" + loadedShop.getMoney());
-		System.out.println("Loaded inventory:");
+		 System.out.println("Loaded sick: " + loadedPet.isSick());
+		 System.out.println("Loaded mail: " + loadedPet.isMail());
+	System.out.println("Loaded money: $" + loadedGame.getMoney());
+		//System.out.println("Loaded inventory:");
 			
-		for (Item item : loadedShop.getInventory()) {
-			System.out.println(item);
+		//for (Item item : loadedShop.getInventory()) {
+			//System.out.println(item);
 
 
 		}
-		 System.out.println();
+		 //System.out.println();
 	
-		 System.out.println();
+		 //System.out.println();
 		
 		
 		
 		
 		//test bow purchase 
-		shop.addMoney(400);
-		System.out.println("**BOW PURCHASE**");
-		boolean bowBuy = shop.buyItem(bow, pet);
+		//shop.addMoney(400);
+		//System.out.println("**BOW PURCHASE**");
+		//boolean bowBuy = shop.buyItem(bow, pet);
 		
-		System.out.println("Purchased : " + bowBuy);
-		System.out.println("Remaining money: $" + shop.getMoney());
-		System.out.println("Hapiness total: +" + pet.getHappiness());
-		System.out.println();
+		//System.out.println("Purchased : " + bowBuy);
+		//System.out.println("Remaining money: $" + shop.getMoney());
+		//System.out.println("Hapiness total: +" + pet.getHappiness());
+		//System.out.println();
 		
 		
 		
 	
 		
 		
-	}
+	//}
 
 }
 

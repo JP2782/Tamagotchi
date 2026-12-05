@@ -45,7 +45,10 @@ public class TamagotchiFileIO {
 			writer.newLine();
 			writer.write("School Attendance: " + pet.getAttendance());
 			writer.newLine();
-			
+			writer.write("Sick: " + pet.isSick());
+			writer.newLine();
+			writer.write("Mail: " + pet.isMail());
+			writer.newLine();
 			//save shop information 
 			writer.newLine();
 			writer.write("SHOP INFORMATION");
@@ -53,18 +56,7 @@ public class TamagotchiFileIO {
 			writer.write("Money: " + shop.getMoney());//maybe add $ test first
 			writer.newLine();
 			
-			//save remaining inventory
-			writer.newLine();
-			writer.write("REMAINING SHOP INVENTORY");
-			writer.newLine();
-			
-			
-			for(Item item : shop.getInventory()) {
-				writer.write(item.getName() + "," +
-						item.getPrice() + "," +
-						item.getHappiness());
-				writer.newLine();
-			}
+		
 			
 		}catch(IOException e ) {
 			System.out.println("Error saving game: " + e.getMessage());
@@ -83,6 +75,10 @@ public class TamagotchiFileIO {
 			   int hunger = 0;
 			   int happiness = 0;
 			   int attendance = 0;
+			   boolean sick = false;
+			   boolean mail = false;
+			   
+			
 			
 			try(BufferedReader reader = new BufferedReader(new FileReader(filePath))){
 			String line;
@@ -98,25 +94,17 @@ public class TamagotchiFileIO {
 			hunger = Integer.parseInt(reader.readLine().split(": ")[1]);
 			happiness = Integer.parseInt(reader.readLine().split(": ")[1]);
 			attendance = Integer.parseInt(reader.readLine().split(": ")[1]);
-			//skip blank line and shop information
+			sick = Boolean.parseBoolean(reader.readLine().split(": ")[1]);
+			mail = Boolean.parseBoolean(reader.readLine().split(": ")[1]);
+			//skip blank line and shop information title 
 			reader.readLine();
 			reader.readLine();
 			
 			//read shop money
 			money = Integer.parseInt(reader.readLine().split(": ")[1]);
-			//skip blank and inventory title 
-			reader.readLine();
-			reader.readLine();
+		
 			
-			while ((line = reader.readLine()) != null) {
-				String[] data = line.split(",");
-				
-				
-				String itemName = data[0];
-				int price = Integer.parseInt(data[1]);
-				int itemHappiness = Integer.parseInt(data[2]);
-				
-			}
+		
 			
 			
 	}
@@ -131,6 +119,9 @@ public class TamagotchiFileIO {
 		pet.setHunger(hunger);
 		pet.setHappiness(happiness);
 		pet.setAttendance(attendance);
+		pet.setSick(sick);
+		pet.setMail(mail);
+
 		
 		return new GameState(pet, money);
 		

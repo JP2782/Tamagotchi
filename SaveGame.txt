@@ -1,16 +1,13 @@
 TAMAGOTCHI SAVE GAME
 
 PET INFORMATION
-Name: Luka
-Age: 0
-Hunger: 60
-Hapiness: 9
-School Attendance: 1
+Name: meow
+Age: 2
+Hunger: 50
+Hapiness: 12
+School Attendance: 2
+Sick: false
+Mail: false
 
 SHOP INFORMATION
-Money: 37
-
-REMAINING SHOP INVENTORY
-Heaphones,500,5
-Skateboard,600,6
-Bow,400,4
+Money: 158

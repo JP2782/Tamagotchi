@@ -7,9 +7,10 @@ import tamagotchi.Pet;
 
 public class GameState {
 	private Pet pet;
-	private int money ;
+	private int money ;//used to be money 
 	
-	
+
+ 
 	public GameState(Pet pet, int money) {
 		this.pet = pet;
 		this.money = money;
