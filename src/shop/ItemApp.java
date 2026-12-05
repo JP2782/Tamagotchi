@@ -106,21 +106,21 @@ public class ItemApp {
 		System.out.println("LOAD GAME");
 		GameState loadedGame = TamagotchiFileIO.loadGame();
 		Pet loadedPet = loadedGame.getPet();
-		Shop loadedShop = loadedGame.getShop();
+		//Shop loadedShop = loadedGame.getShop();
 		 System.out.println("Loaded pet: " + loadedPet.getName());
 		 System.out.println("Loaded age: " + loadedPet.getAge());
 		 System.out.println("Loaded hunger: " + loadedPet.getHunger());
 		 System.out.println("Loaded Happiness: " + loadedPet.getHappiness());
 		 System.out.println("Loaded attendance: " + loadedPet.getAttendance());
 
-		System.out.println("Loaded money: $" + loadedShop.getMoney());
+		//System.out.println("Loaded money: $" + loadedShop.getMoney());
 		System.out.println("Loaded inventory:");
 			
-		for (Item item : loadedShop.getInventory()) {
-			System.out.println(item);
+		//for (Item item : loadedShop.getInventory()) {
+			//System.out.println(item);
 
 
-		}
+		//}
 		 System.out.println();
 	
 		 System.out.println();

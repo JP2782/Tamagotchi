@@ -75,16 +75,16 @@ public class TamagotchiGUI extends JFrame {
 	private JLabel foodLabel;
 	private JPanel foodsPanel;
 	private JPanel cake;
-	private JPanel proteinBar;
+	private JPanel bread;
 	private JPanel pizza;
 	private JLabel cakeLabel;
-	private JLabel proteinBarLabel;
+	private JLabel breadLabel;
 	private JLabel pizzaLabel;
 	private JLabel cakeImage;
-	private JLabel proteinBarImage;
+	private JLabel breadImage;
 	private JLabel pizzaImage;
 	private JButton buyCake;
-	private JButton buyProteinBar;
+	private JButton buybread;
 	private JButton buyPizza;
 	private JButton button;
 	private JButton foodReturnButton;
@@ -114,8 +114,7 @@ public class TamagotchiGUI extends JFrame {
 	private Pet pet = new Pet("NAME");
 	private JPanel statsScreen;
 	private JPanel statImagePanel;
-	private JLabel lblNewLabel;
-	private JLabel lblNewLabel_1;
+	private JLabel statImageLabel;
 	private JLabel statsLabel;
 	private JPanel statsPanel;
 	private JPanel namePanel;
@@ -132,6 +131,9 @@ public class TamagotchiGUI extends JFrame {
 	private JLabel statHungerValue;
 	private JButton statsReturnButton;
 	
+	
+	//TODO implement mail
+	//TODO fix image statiscs
 
 	/**
 	 * Launch the application.
@@ -207,12 +209,24 @@ public class TamagotchiGUI extends JFrame {
 		Timer sickTimer = new Timer(90000, new ActionListener() {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
+		    	if (pet.isSick()) {
+		    		pet.setHappiness(pet.getHappiness() - 5);
+		    	}
 		        pet.setSick(true);
 		        setMood();
 		    }
 		});
 		
+		Timer mailTimer = new Timer(120000, new ActionListener() {
+		    @Override
+		    public void actionPerformed(ActionEvent e) {
+		        pet.setMail(true);
+		        JOptionPane.showMessageDialog(contentPane, "You have mail!", "Mail", JOptionPane.INFORMATION_MESSAGE);
+		    }
+		});
+		
 		sickTimer.start();
+		mailTimer.start();
 		
 				
 	}
@@ -220,12 +234,12 @@ public class TamagotchiGUI extends JFrame {
 	private void createStatsScreen() {
 		statImagePanel = new JPanel();
 		statsScreen.add(statImagePanel, BorderLayout.EAST);
+		statImagePanel.setOpaque(false);
+		picture.setPreferredSize(new Dimension(100, 50));
 		
-		lblNewLabel = new JLabel("New label");
-		statImagePanel.add(lblNewLabel);
-		
-		lblNewLabel_1 = new JLabel("New label");
-		statImagePanel.add(lblNewLabel_1);
+		statImageLabel = new JLabel("");
+		statImageLabel.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/statCat.png")));
+		statImagePanel.add(statImageLabel);
 		
 		statsLabel = new JLabel("Pet Info!");
 		statsLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -421,25 +435,25 @@ public class TamagotchiGUI extends JFrame {
 		});
 		cake.add(buyCake);
 		
-		proteinBar = new JPanel();
-		foodsPanel.add(proteinBar);
-		proteinBar.setBackground(lightPink);
+		bread = new JPanel();
+		foodsPanel.add(bread);
+		bread.setBackground(lightPink);
 		
-		proteinBarLabel = new JLabel("Protein Bar");
-		proteinBarLabel.setBorder(padding);
-		proteinBarLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
-		proteinBar.add(proteinBarLabel);
+		breadLabel = new JLabel("Bread");
+		breadLabel.setBorder(padding);
+		breadLabel.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 25));
+		bread.add(breadLabel);
 		
-		proteinBarImage = new JLabel();
-		proteinBar.add(proteinBarImage);
-		proteinBarImage.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/breadicon.png")));
+		breadImage = new JLabel();
+		bread.add(breadImage);
+		breadImage.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/breadicon.png")));
 		
-		buyProteinBar = new JButton("FEED");
-		proteinBar.add(buyProteinBar);
-		buyProteinBar.setBackground(lightBlue);
-		buyProteinBar.addActionListener(new ActionListener() {
+		buybread = new JButton("FEED");
+		bread.add(buybread);
+		buybread.setBackground(lightBlue);
+		buybread.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				feedPet(Foods.PROTEINBAR);
+				feedPet(Foods.BREAD);
 			}
 		});
 
@@ -808,6 +822,30 @@ public class TamagotchiGUI extends JFrame {
 		mailButton.setBackground(lightYellow);
 		mailButton.setBounds(139, 0, 100, 100);
 		mailButton.setIcon(new ImageIcon(TamagotchiGUI.class.getResource("/resources/mailicon.png")));
+		mailButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (pet.isMail()) {
+					if (picture.getIcon() == catHappy) {
+						JOptionPane.showMessageDialog(contentPane, pet.getName() + " wrote you a thank you note! (+50 money)", "Mail", JOptionPane.INFORMATION_MESSAGE);
+						shop.addMoney(50);
+						}
+					else if (picture.getIcon() == catNeutral) {
+						JOptionPane.showMessageDialog(contentPane, pet.getName() + " wrote you a letter! (+30 money)", "Mail", JOptionPane.INFORMATION_MESSAGE);
+						shop.addMoney(30);
+						}
+					else {
+						JOptionPane.showMessageDialog(contentPane, pet.getName() + " wrote you a hate letter, and stole from you while you were reading it! (-30 money)", "Mail", JOptionPane.INFORMATION_MESSAGE);
+						shop.subtractMoney(30);
+						}
+					}
+				else {
+					JOptionPane.showMessageDialog(contentPane, "Sorry, you have no mail yet!", "Mail", JOptionPane.INFORMATION_MESSAGE);
+				}
+				pet.setMail(false);
+				moneyLabel.setText("MONEY: " + Integer.toString(shop.getMoney()));
+				
+			
+		}});
 	}
 
 	private void shopButton() {
@@ -846,17 +884,22 @@ public class TamagotchiGUI extends JFrame {
 	private void showHappy() {
 		ImageIcon oldIcon = (ImageIcon) picture.getIcon();
 		picture.setIcon(catHappy);
-		 Timer imageTimer = new Timer(1500, e -> picture.setIcon(oldIcon));
+		 Timer imageTimer = new Timer(500, e -> picture.setIcon(oldIcon));
 	        imageTimer.setRepeats(false);
 	        imageTimer.start();
 	}
 	
 	private void buyItem(Item item, int happiness) {
-		JOptionPane.showMessageDialog(contentPane, "Item Bought! + " + happiness + " Happiness", "Shop", JOptionPane.INFORMATION_MESSAGE);
-		shop.buyItem(item, pet);
-		moneyLabel.setText("MONEY: " + shop.getMoney());
-		setMood();
-		showHappy();
+		if (shop.buyItem(item, pet)) {
+			JOptionPane.showMessageDialog(contentPane, "Item Bought! + " + happiness + " Happiness", "Shop", JOptionPane.INFORMATION_MESSAGE);
+			moneyLabel.setText("MONEY: " + shop.getMoney());
+			setMood();
+			showHappy();
+		}
+		else {
+			JOptionPane.showMessageDialog(contentPane, "You can't afford this!", "Shop", JOptionPane.INFORMATION_MESSAGE);
+		}
+		
 	}
 	
 	private void feedPet(Foods food) {
