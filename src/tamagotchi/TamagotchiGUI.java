@@ -210,7 +210,9 @@ public class TamagotchiGUI extends JFrame {
 		    @Override
 		    public void actionPerformed(ActionEvent e) {
 		    	if (pet.isSick()) {
-		    		pet.setHappiness(pet.getHappiness() - 5);
+		    		if (pet.getHappiness() >= 5) {
+		    			pet.setHappiness(pet.getHappiness() - 5);
+		    		}
 		    	}
 		        pet.setSick(true);
 		        setMood();
