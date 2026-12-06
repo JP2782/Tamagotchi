@@ -81,7 +81,7 @@ public class Pet {
 	                hunger -= 20;
 	                break;
 
-	            case PROTEINBAR:
+	            case BREAD:
 	                hunger -= 30;
 	                break;
 	        }
@@ -98,7 +98,8 @@ public class Pet {
 	        }
 	        // (Ayana) made it so that the hunger increases and happiness decreases when the pet goes to school
 	        hunger += 10;
-	        happiness -= 1;
+	        happiness -= 2;
+	        happiness = Math.max(0, happiness);
 	        Random schoolMoney = new Random();
 	        return schoolMoney.nextInt(100);
 	    }

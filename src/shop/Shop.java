@@ -50,6 +50,12 @@ public class Shop {
 		money += amount;
 	}
 	
+	public void subtractMoney(int amount) {
+		if (money >= amount) {
+			money -= amount;
+		}
+	}
+	
 	
 	/**
 	 * Purchases are successful if there is money availability in which its deducted from total.

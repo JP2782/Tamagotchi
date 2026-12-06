@@ -1,13 +1,13 @@
 TAMAGOTCHI SAVE GAME
 
 PET INFORMATION
-Name: meow
-Age: 2
-Hunger: 50
-Hapiness: 12
+Name: Lucy
+Age: 0
+Hunger: 20
+Hapiness: 8
 School Attendance: 2
-Sick: false
+Sick: true
 Mail: false
 
 SHOP INFORMATION
-Money: 158
+Money: 132
