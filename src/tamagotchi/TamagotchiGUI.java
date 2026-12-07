@@ -939,13 +939,18 @@ public class TamagotchiGUI extends JFrame {
 	
 	private void loadGame() {
 		GameState save = TamagotchiFileIO.loadGame();
-		pet = save.getPet();
-		shop.addMoney(save.getMoney());
-		JOptionPane.showMessageDialog(contentPane, "Game Loaded!", "Info", JOptionPane.INFORMATION_MESSAGE);
-		setMood();
-		nameLabel.setText(pet.getName());
-		statNameValue.setText(pet.getName());
-		moneyLabel.setText("MONEY: " + Integer.toString(shop.getMoney()));
+		if (save.getPet() == null) {
+			JOptionPane.showMessageDialog(contentPane, "Game could not be loaded. No save file found.", "Info", JOptionPane.INFORMATION_MESSAGE);
+		}
+		else {
+			pet = save.getPet();
+			shop.addMoney(save.getMoney());
+			JOptionPane.showMessageDialog(contentPane, "Game Loaded!", "Info", JOptionPane.INFORMATION_MESSAGE);
+			setMood();
+			nameLabel.setText(pet.getName());
+			statNameValue.setText(pet.getName());
+			moneyLabel.setText("MONEY: " + Integer.toString(shop.getMoney()));
+		}
 	}
 	
 }

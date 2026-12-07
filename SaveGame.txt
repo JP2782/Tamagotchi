@@ -1,13 +1,13 @@
 TAMAGOTCHI SAVE GAME
 
 PET INFORMATION
-Name: Lucy
+Name: Luka
 Age: 0
-Hunger: 20
+Hunger: 60
 Hapiness: 8
-School Attendance: 2
-Sick: true
+School Attendance: 1
+Sick: false
 Mail: false
 
 SHOP INFORMATION
-Money: 132
+Money: $79
