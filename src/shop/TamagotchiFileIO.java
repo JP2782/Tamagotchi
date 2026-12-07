@@ -53,7 +53,7 @@ public class TamagotchiFileIO {
 			writer.newLine();
 			writer.write("SHOP INFORMATION");
 			writer.newLine();
-			writer.write("Money: $" + shop.getMoney());//maybe add $ test first
+			writer.write("Money: " + shop.getMoney());//maybe add $ test first
 			writer.newLine();
 			
 		

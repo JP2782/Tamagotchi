@@ -1,13 +1,13 @@
 TAMAGOTCHI SAVE GAME
 
 PET INFORMATION
-Name: Lucy
+Name: whisker
 Age: 0
-Hunger: 20
+Hunger: 10
 Hapiness: 8
 School Attendance: 2
 Sick: true
 Mail: false
 
 SHOP INFORMATION
-Money: 132
+Money: 62
