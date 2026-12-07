@@ -1,6 +1,6 @@
 package shop;
 
-
+import tamagotchi.TamagotchiGUI;
 import java.io.FileWriter;
 import java.io.FileReader;
 import java.io.BufferedWriter;
@@ -8,6 +8,8 @@ import java.io.FileNotFoundException;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
 
 import tamagotchi.Pet;
 /**
@@ -109,8 +111,7 @@ public class TamagotchiFileIO {
 			
 	}
 		catch(IOException e ) {
-			
-			System.out.println("File could not be located.");
+			return new GameState(null, 0);
 		}
 		
 		Pet pet = new Pet(name);
